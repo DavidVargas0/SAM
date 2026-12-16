@@ -21,7 +21,7 @@ namespace SAM.Analytical
 
             List<Shell> shells_Temp = new List<Shell>(shells);
 
-            shells_Temp.SplitFace3Ds(tolerance_Angle, tolerance_Distance,enableSnapping: enableSnapping);
+            shells_Temp.SplitFace3Ds(tolerance_Snap: silverSpacing, tolerance_Angle: tolerance_Angle, tolerance_Distance: tolerance_Distance, enableSnapping: enableSnapping);
             shells_Temp.RemoveAll(x => x == null);
 
             AdjacencyCluster result = new AdjacencyCluster();
@@ -955,7 +955,7 @@ namespace SAM.Analytical
             }
 
             List<Shell> shells = Query.Shells(panels, elevations, offsets, auxiliaryElevations, snapTolerance, silverSpacing, tolerance_Angle, tolerance_Distance);
-            shells?.SplitFace3Ds(tolerance_Angle, tolerance_Distance);
+            shells?.SplitFace3Ds(tolerance_Snap: snapTolerance, tolerance_Angle: tolerance_Angle, tolerance_Distance: tolerance_Distance);
 
             return AdjacencyCluster(shells, spaces, panels, addMissingSpaces, addMissingPanels, thinnessRatio, minArea, maxDistance, maxAngle, silverSpacing, tolerance_Distance);
         }

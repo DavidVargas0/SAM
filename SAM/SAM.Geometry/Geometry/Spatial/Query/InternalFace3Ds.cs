@@ -12,7 +12,7 @@ namespace SAM.Geometry.Spatial
                 return null;
             }
 
-            List<Face3D> face3Ds_Temp = face3D.Split(shell, tolerance_Angle, tolerance_Distance,enableSnapping: enableSnapping);
+            List<Face3D> face3Ds_Temp = face3D.Split(shell, tolerance_Snap: silverSpacing, tolerance_Angle: tolerance_Angle, tolerance_Distance: tolerance_Distance, enableSnapping: enableSnapping);
             if(face3Ds_Temp == null)
             {
                 face3Ds_Temp = new List<Face3D>();
