@@ -6,7 +6,8 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Windows.Forms;
+
+// using    System.Windows.Forms;
 
 namespace SAM.Core.Grasshopper
 {
@@ -27,7 +28,7 @@ namespace SAM.Core.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Small3;
+        // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small3;
 
         public override bool Obsolete
         {
@@ -49,23 +50,23 @@ namespace SAM.Core.Grasshopper
             SetValue("SAM_ComponentVersion", LatestComponentVersion);
         }
 
-        public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
-        {
-            base.AppendAdditionalMenuItems(menu);
+        //public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
+        //{
+        //    base.AppendAdditionalMenuItems(menu);
 
-            bool hasInputData = !Params.Input[0].VolatileData.IsEmpty;
-            bool hasOutputParameters = Params.Output.Count > 0;
+        //    bool hasInputData = !Params.Input[0].VolatileData.IsEmpty;
+        //    bool hasOutputParameters = Params.Output.Count > 0;
 
-            Menu_AppendSeparator(menu);
-            Menu_AppendItem(menu, "Get types", Menu_PopulateOutputParameters, hasInputData, false);
-            Menu_AppendItem(menu, "Remove unconnected types", Menu_RemoveUnconnectedParameters, hasOutputParameters, false);
+        //    Menu_AppendSeparator(menu);
+        //    Menu_AppendItem(menu, "Get types", Menu_PopulateOutputParameters, hasInputData, false);
+        //    Menu_AppendItem(menu, "Remove unconnected types", Menu_RemoveUnconnectedParameters, hasOutputParameters, false);
 
-            base.AppendAdditionalMenuItems(menu);
-            Menu_AppendSeparator(menu);
+        //    base.AppendAdditionalMenuItems(menu);
+        //    Menu_AppendSeparator(menu);
 
-            Modify.AppendSourceCodeAdditionalMenuItem(this, menu);
-            Modify.AppendNewComponentAdditionalMenuItem(this, menu);
-        }
+        //    Modify.AppendSourceCodeAdditionalMenuItem(this, menu);
+        //    Modify.AppendNewComponentAdditionalMenuItem(this, menu);
+        //}
 
         private void PopulateOutputParameters(IEnumerable<GooObjectParam> gooParameterParams)
         {
@@ -129,7 +130,7 @@ namespace SAM.Core.Grasshopper
                 }
 
                 string name = value?.GetType()?.Name;
-                if(string.IsNullOrWhiteSpace(name))
+                if (string.IsNullOrWhiteSpace(name))
                 {
                     continue;
                 }
@@ -174,7 +175,6 @@ namespace SAM.Core.Grasshopper
         /// </summary>
         protected override void RegisterOutputParams(GH_OutputParamManager outputParamManager)
         {
-
         }
 
         /// <summary>
@@ -242,7 +242,6 @@ namespace SAM.Core.Grasshopper
                 }
 
                 gooObjects.Add(new GooObject(@object));
-
             }
 
             for (int i = 0; i < Params.Output.Count; ++i)
@@ -260,8 +259,9 @@ namespace SAM.Core.Grasshopper
 
         bool IGH_VariableParameterComponent.DestroyParameter(GH_ParameterSide side, int index) => true;
 
-        void IGH_VariableParameterComponent.VariableParameterMaintenance() { }
-
+        void IGH_VariableParameterComponent.VariableParameterMaintenance()
+        {
+        }
 
         public virtual void OnSourceCodeClick(object sender = null, object e = null)
         {

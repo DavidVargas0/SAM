@@ -21,7 +21,7 @@ namespace SAM.Core.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Small3;
+        // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small3;
 
         public override GH_Exposure Exposure => GH_Exposure.primary;
 
@@ -36,8 +36,6 @@ namespace SAM.Core.Grasshopper
               "SAM", "Hydra")
         {
         }
-
-        
 
         protected override GH_SAMParam[] Inputs
         {
@@ -164,7 +162,6 @@ namespace SAM.Core.Grasshopper
             {
                 dataAccess.SetDataList(index, messages?.ConvertAll(x => new GH_String(x)));
             }
-
         }
     }
 }

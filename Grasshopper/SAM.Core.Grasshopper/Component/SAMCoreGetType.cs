@@ -3,7 +3,8 @@ using Grasshopper.Kernel;
 using SAM.Core.Grasshopper.Properties;
 using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
+
+// using    System.Windows.Forms;
 
 namespace SAM.Core.Grasshopper
 {
@@ -22,7 +23,7 @@ namespace SAM.Core.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Small3;
+        // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small3;
 
         private string typeFullName;
 
@@ -53,23 +54,23 @@ namespace SAM.Core.Grasshopper
             return base.Read(reader);
         }
 
-        protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown menu)
-        {
-            HashSet<Type> types = Core.Query.UniqueTypes(ActiveManager.GetAssociatedTypes());
-            if (types == null)
-                return;
+        //protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown menu)
+        //{
+        //    HashSet<Type> types = Core.Query.UniqueTypes(ActiveManager.GetAssociatedTypes());
+        //    if (types == null)
+        //        return;
 
-            foreach (Type type in types)
-                Menu_AppendItem(menu, type.Name, Menu_Changed, true, Core.Query.FullTypeName(type).Equals(typeFullName)).Tag = type;
-        }
+        //    foreach (Type type in types)
+        //        Menu_AppendItem(menu, type.Name, Menu_Changed, true, Core.Query.FullTypeName(type).Equals(typeFullName)).Tag = type;
+        //}
 
         private void Menu_Changed(object sender, EventArgs e)
         {
-            if (sender is ToolStripMenuItem item && item.Tag is Type)
-            {
-                typeFullName = Core.Query.FullTypeName((Type)item.Tag);
-                ExpireSolution(true);
-            }
+            //if (sender is ToolStripMenuItem item && item.Tag is Type)
+            //{
+            //    typeFullName = Core.Query.FullTypeName((Type)item.Tag);
+            //    ExpireSolution(true);
+            //}
         }
 
         /// <summary>

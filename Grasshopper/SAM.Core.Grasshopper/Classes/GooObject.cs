@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 using SAM.Core.Grasshopper.Properties;
 using System;
 
-namespace SAM.Core.Grasshopper
+namespace   SAM.Core.Grasshopper
 {
     public class GooObject : GH_Goo<object>
     {
@@ -232,7 +232,7 @@ namespace SAM.Core.Grasshopper
 
         public override GH_Exposure Exposure => GH_Exposure.hidden;
 
-                protected override System.Drawing.Bitmap Icon => Resources.SAM_Small;
+                // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small;
         
         public GooObjectParam(string name)
              : base(name, name, name, "Params", "SAM", GH_ParamAccess.item)

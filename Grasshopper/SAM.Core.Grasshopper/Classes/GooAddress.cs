@@ -4,9 +4,10 @@ using SAM.Core.Grasshopper.Properties;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 
-namespace SAM.Core.Grasshopper
+// using    System.Windows.Forms;
+
+namespace   SAM.Core.Grasshopper
 {
     public class GooAddress : GooJSAMObject<Address>
     {
@@ -32,7 +33,7 @@ namespace SAM.Core.Grasshopper
 
         public override GH_Exposure Exposure => GH_Exposure.hidden;
 
-                protected override System.Drawing.Bitmap Icon => Resources.SAM_Small;
+        //// protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small;
 
         public GooAddressParam()
             : base(typeof(Address).Name, typeof(Address).Name, typeof(Address).FullName.Replace(".", " "), "Params", "SAM")
@@ -48,14 +49,15 @@ namespace SAM.Core.Grasshopper
         {
             throw new NotImplementedException();
         }
-        public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
-        {
-            Menu_AppendItem(menu, "Save As...", Menu_SaveAs, VolatileData.AllData(true).Any());
 
-            //Menu_AppendSeparator(menu);
+        //public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
+        //{
+        //    Menu_AppendItem(menu, "Save As...", Menu_SaveAs, VolatileData.AllData(true).Any());
 
-            base.AppendAdditionalMenuItems(menu);
-        }
+        //    //Menu_AppendSeparator(menu);
+
+        //    base.AppendAdditionalMenuItems(menu);
+        //}
 
         private void Menu_SaveAs(object sender, EventArgs e)
         {

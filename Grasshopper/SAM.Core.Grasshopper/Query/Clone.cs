@@ -10,9 +10,9 @@ namespace SAM.Core.Grasshopper
             var attributes = param.Attributes;
             try
             {
-                param.Attributes = new GH_SAMNullAttributes();
+                //param.Attributes = new GH_SAMNullAttributes();
                 IGH_Param newParam = GH_ComponentParamServer.CreateDuplicate(param);
-                //if(!newParam.GetType().Equals(param.GetType()))
+                //if (!newParam.GetType().Equals(param.GetType()))
                 //{
                 //    Type type = param.GetType();
                 //}

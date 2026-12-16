@@ -2,7 +2,8 @@
 using SAM.Core.Grasshopper.Properties;
 using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
+
+// using    System.Windows.Forms;
 
 namespace SAM.Core.Grasshopper
 {
@@ -18,12 +19,12 @@ namespace SAM.Core.Grasshopper
         /// </summary>
         public override string LatestComponentVersion => "1.0.0";
 
-        List<GH_SAMComponent> gH_SAMComponents = null;
+        private List<GH_SAMComponent> gH_SAMComponents = null;
 
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-                protected override System.Drawing.Bitmap Icon => Resources.SAM_Small;
+                // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small;
 
         public override GH_Exposure Exposure => GH_Exposure.primary;
 
@@ -69,10 +70,10 @@ namespace SAM.Core.Grasshopper
         {
         }
 
-        protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown toolStripDropDown)
-        {
-            Menu_AppendItem(toolStripDropDown, "Update", Menu_Update);
-        }
+        //protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown toolStripDropDown)
+        //{
+        //    Menu_AppendItem(toolStripDropDown, "Update", Menu_Update);
+        //}
 
         private void Menu_Update(object sender, EventArgs e)
         {
@@ -101,7 +102,6 @@ namespace SAM.Core.Grasshopper
             //List<GH_SAMComponent> gH_SAMComponents = Modify.UpdateComponents(gH_Document, out Log log);
             gH_SAMComponents = Modify.UpdateComponents(gH_Document, out Log log);
 
-
             //gH_Document.SolutionEnd += GH_Document_SolutionEnd;
 
             //OnPingDocument().Modified();
@@ -115,7 +115,7 @@ namespace SAM.Core.Grasshopper
             }
 
             index = Params.IndexOfOutputParam("succeeded");
-            if(index != -1)
+            if (index != -1)
             {
                 dataAccess.SetData(index, gH_SAMComponents != null && gH_SAMComponents.Count != 0);
             }

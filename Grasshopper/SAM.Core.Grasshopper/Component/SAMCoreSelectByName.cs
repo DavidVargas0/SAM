@@ -4,7 +4,8 @@ using SAM.Core.Grasshopper.Properties;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
+
+// using    System.Windows.Forms;
 
 namespace SAM.Core.Grasshopper
 {
@@ -23,8 +24,7 @@ namespace SAM.Core.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Small3;
-
+        // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small3;
 
         private List<string> values;
         private string value;
@@ -45,7 +45,7 @@ namespace SAM.Core.Grasshopper
         {
             if (values == null)
                 values = new List<string>();
-            
+
             writer.SetString("Values", string.Join("\n", values));
 
             if (value == null)
@@ -59,7 +59,7 @@ namespace SAM.Core.Grasshopper
         public override bool Read(GH_IReader reader)
         {
             string text = null;
-            
+
             if (reader.TryGetString("Values", ref text) && !string.IsNullOrWhiteSpace(text))
                 values = text.Split('\n').ToList();
 
@@ -68,27 +68,27 @@ namespace SAM.Core.Grasshopper
             return base.Read(reader);
         }
 
-        protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown menu)
-        {
-            //this.menu = menu;
-            
-            foreach (string value in values)
-                Menu_AppendItem(menu, value, Menu_Changed, true, value.Equals(this.value)).Tag = value;
-        }
+        //protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown menu)
+        //{
+        //    //this.menu = menu;
+
+        //    foreach (string value in values)
+        //        Menu_AppendItem(menu, value, Menu_Changed, true, value.Equals(this.value)).Tag = value;
+        //}
 
         private void Menu_Changed(object sender, EventArgs e)
         {
-            if (sender is ToolStripMenuItem item && item.Tag is string)
-            {
-                string value_New = (string)item.Tag;
+            //if (sender is ToolStripMenuItem item && item.Tag is string)
+            //{
+            //    string value_New = (string)item.Tag;
 
-                if (value != value_New)
-                {
-                    //Do something with panelType
-                    value = value_New;
-                    ExpireSolution(true);
-                }
-            }
+            //    if (value != value_New)
+            //    {
+            //        //Do something with panelType
+            //        value = value_New;
+            //        ExpireSolution(true);
+            //    }
+            //}
         }
 
         /// <summary>
@@ -117,14 +117,14 @@ namespace SAM.Core.Grasshopper
         protected override void SolveInstance(IGH_DataAccess dataAccess)
         {
             List<SAMObject> sAMObjects = new List<SAMObject>();
-            if(!dataAccess.GetDataList(0, sAMObjects) || sAMObjects == null)
+            if (!dataAccess.GetDataList(0, sAMObjects) || sAMObjects == null)
             {
                 AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Invalid data");
                 return;
             }
 
             HashSet<string> values = new HashSet<string>();
-            foreach(SAMObject sAMObject in sAMObjects)
+            foreach (SAMObject sAMObject in sAMObjects)
             {
                 string name = null;
                 if (!Core.Query.TryGetValue(sAMObject, "Name", out name))

@@ -1,6 +1,7 @@
 ﻿using Grasshopper;
 using Grasshopper.GUI.Canvas;
 using Grasshopper.Kernel;
+
 //using LibGit2Sharp;
 using Rhino;
 using System;
@@ -10,7 +11,8 @@ using System.Drawing;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Text.Json;
+
+//using System.Text.Json;
 
 namespace SAM.Core.Grasshopper
 {
@@ -20,7 +22,7 @@ namespace SAM.Core.Grasshopper
         {
             List<string> result = new List<string>();
 
-            if(gH_Document == null)
+            if (gH_Document == null)
             {
                 result.Add("Invalid document");
                 return result;
@@ -31,7 +33,7 @@ namespace SAM.Core.Grasshopper
                 targetFolder = "C:\\Temp\\ScriptsHydra";
             }
 
-            if(string.IsNullOrWhiteSpace(Path.GetFileName(targetFolder)))
+            if (string.IsNullOrWhiteSpace(Path.GetFileName(targetFolder)))
             {
                 targetFolder = Directory.GetParent(targetFolder)?.FullName;
             }
@@ -62,7 +64,7 @@ namespace SAM.Core.Grasshopper
 
             targetFolder = Path.Combine(targetFolder, "3-Examples_GH", safeFileName);
 
-            if(!Directory.Exists(targetFolder))
+            if (!Directory.Exists(targetFolder))
             {
                 Directory.CreateDirectory(targetFolder);
             }
@@ -248,7 +250,7 @@ namespace SAM.Core.Grasshopper
             result.Add($"Export and Git push successful: {zipPath}\n\nTo create a pull request, open this link in your browser:\n{repoUrl}");
 
             Core.Query.StartProcess(repoUrl);
-            
+
             return result;
         }
 
@@ -356,7 +358,7 @@ namespace SAM.Core.Grasshopper
             {
                 images.Add(new Dictionary<string, string> { { fileName + "_Rhino.png", "Rhino Viewport Screenshot" } });
             }
-            
+
             metaDataDict["images"] = images;
 
             // Addfiles
@@ -378,13 +380,13 @@ namespace SAM.Core.Grasshopper
         }
 
         // Write metadata as JSON
-        private static void WriteMetadataFile(string fileName, string repoTargetFolder, Dictionary<string, object> metaDataDict)
-        {
-            string jsonFilePath = Path.Combine(repoTargetFolder, "input.json");
-            JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(metaDataDict, options);
-            File.WriteAllText(jsonFilePath, json);
-        }
+        //private static void WriteMetadataFile(string fileName, string repoTargetFolder, Dictionary<string, object> metaDataDict)
+        //{
+        //    string jsonFilePath = Path.Combine(repoTargetFolder, "input.json");
+        //    JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+        //    string json = JsonSerializer.Serialize(metaDataDict, options);
+        //    File.WriteAllText(jsonFilePath, json);
+        //}
 
         // Run git commands (helper)
         //private static void ExecuteGitCommand(string workingDirectory, string command)

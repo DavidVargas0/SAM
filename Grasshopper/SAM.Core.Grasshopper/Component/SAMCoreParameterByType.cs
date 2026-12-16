@@ -5,7 +5,8 @@ using SAM.Core.Attributes;
 using SAM.Core.Grasshopper.Properties;
 using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
+
+// using    System.Windows.Forms;
 
 namespace SAM.Core.Grasshopper
 {
@@ -24,7 +25,7 @@ namespace SAM.Core.Grasshopper
         /// <summary>
         /// Provides an Icon for the component.
         /// </summary>
-        protected override System.Drawing.Bitmap Icon => Resources.SAM_Small3;
+        // protected override System.Drawing.Bitmap   Icon => Resources.SAM_Small3;
 
         private string typeFullName_Input;
 
@@ -64,53 +65,52 @@ namespace SAM.Core.Grasshopper
             return base.Read(reader);
         }
 
-        protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown menu)
-        {
-            base.AppendAdditionalComponentMenuItems(menu);
+        //protected override void AppendAdditionalComponentMenuItems(ToolStripDropDown menu)
+        //{
+        //    base.AppendAdditionalComponentMenuItems(menu);
 
-            List<Type> types = null;
-            if (!string.IsNullOrEmpty(typeFullName_Input))
-            {
-                Type type = Type.GetType(typeFullName_Input);
-                if (type != null)
-                    types = new List<Type>() { type };
-            }
+        //    List<Type> types = null;
+        //    if (!string.IsNullOrEmpty(typeFullName_Input))
+        //    {
+        //        Type type = Type.GetType(typeFullName_Input);
+        //        if (type != null)
+        //            types = new List<Type>() { type };
+        //    }
 
-            if (types == null || types.Count == 0)
-                return;
+        //    if (types == null || types.Count == 0)
+        //        return;
 
+        //    Dictionary<Type, AssociatedTypes> dictionary = ActiveManager.GetAssociatedTypesDictionary(types);
+        //    if (dictionary == null)
+        //        return;
 
-            Dictionary<Type, AssociatedTypes> dictionary = ActiveManager.GetAssociatedTypesDictionary(types);
-            if (dictionary == null)
-                return;
+        //    foreach (Type type in dictionary.Keys)
+        //    {
+        //        foreach (Enum @enum in Enum.GetValues(type))
+        //        {
+        //            ParameterProperties parameterProperties = ParameterProperties.Get(@enum);
+        //            if (parameterProperties != null)
+        //            {
+        //                bool enabled = Core.Query.FullTypeName(type).Equals(typeFullName_Selected) && @enum.ToString().Equals(name_Selected);
+        //                Menu_AppendItem(menu, parameterProperties.Name, Menu_Changed, true, enabled).Tag = @enum;
+        //            }
+        //        }
 
-            foreach (Type type in dictionary.Keys)
-            {
-                foreach (Enum @enum in Enum.GetValues(type))
-                {
-                    ParameterProperties parameterProperties = ParameterProperties.Get(@enum);
-                    if (parameterProperties != null)
-                    {
-                        bool enabled = Core.Query.FullTypeName(type).Equals(typeFullName_Selected) && @enum.ToString().Equals(name_Selected);
-                        Menu_AppendItem(menu, parameterProperties.Name, Menu_Changed, true, enabled).Tag = @enum;
-                    }
-                }
+        //    }
 
-            }
+        //}
 
-        }
+        //private void Menu_Changed(object sender, EventArgs e)
+        //{
+        //    if (sender is ToolStripMenuItem item && item.Tag is Enum)
+        //    {
+        //        Enum @enum = (Enum)item.Tag;
 
-        private void Menu_Changed(object sender, EventArgs e)
-        {
-            if (sender is ToolStripMenuItem item && item.Tag is Enum)
-            {
-                Enum @enum = (Enum)item.Tag;
-
-                typeFullName_Selected = Core.Query.FullTypeName(@enum.GetType());
-                name_Selected = @enum.ToString();
-                ExpireSolution(true);
-            }
-        }
+        //        typeFullName_Selected = Core.Query.FullTypeName(@enum.GetType());
+        //        name_Selected = @enum.ToString();
+        //        ExpireSolution(true);
+        //    }
+        //}
 
         /// <summary>
         /// Registers all the input parameters for this component.
@@ -174,7 +174,6 @@ namespace SAM.Core.Grasshopper
                             break;
                         }
                     }
-
                 }
             }
 
