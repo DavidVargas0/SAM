@@ -338,6 +338,7 @@
 		<PackageReference Include="Grasshopper" Version="7.37.24107.15001" IncludeAssets="compile;build" />
 	</ItemGroup>
 	<ItemGroup>
+		<PackageReference Include="Grasshopper" Version="8.10.24228.13001" />
 		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
 		<PackageReference Include="NetTopologySuite">
 			<Version>2.6.0</Version>
@@ -345,6 +346,7 @@
 		<PackageReference Include="Newtonsoft.Json">
 			<Version>13.0.3</Version>
 		</PackageReference>
+		<PackageReference Include="RhinoCommon" Version="8.10.24228.13001" />
 		<PackageReference Include="System.Drawing.Common" Version="7.0.0" />
 		<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="5.0.0" />
 		<PackageReference Include="System.ValueTuple" Version="4.6.1" />

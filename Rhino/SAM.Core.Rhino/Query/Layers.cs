@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-
+using Rhino;
 namespace  SAM.Core.Rhino
 {
     public static partial class Query
