@@ -52,13 +52,6 @@
     <file src="build\SAM.Math.Grasshopper.dll" target="lib\netstandard2.0\" />
     <file src="build\SAM.Weather.Grasshopper.dll" target="lib\netstandard2.0\" />
 
-    <!-- GEM (SAM_GEM repo, Rhino 8 build) -->
-    <file src="..\SAM_GEM\build\Rhino 8\SAM.Analytical.GEM.dll" target="lib\netstandard2.0\" />
-    <file src="..\SAM_GEM\build\Rhino 8\SAM.Analytical.Grasshopper.GEM.dll" target="lib\netstandard2.0\" />
-    <file src="..\SAM_GEM\build\Rhino 8\SAM.Core.GEM.dll" target="lib\netstandard2.0\" />
-    <file src="..\SAM_GEM\build\Rhino 8\SAM.Core.Grasshopper.GEM.dll" target="lib\netstandard2.0\" />
-    <file src="..\SAM_GEM\build\Rhino 8\SAM.Geometry.GEM.dll" target="lib\netstandard2.0\" />
-
     <!-- Third-party dependencies -->
     <file src="build\MathNet.Numerics.dll" target="lib\netstandard2.0\" />
     <file src="build\Microsoft.CSharp.dll" target="lib\netstandard2.0\" />
