@@ -48,75 +48,72 @@ namespace SAM.Analytical
 
             result.SetValue(AnalyticalSettingParameter.DefaultNCMNameCollectionFileName, "SAM_NCMNameCollection.JSON");
 
-            result.SetValue(AnalyticalSettingParameter.DefaultMergeSettings, "SAM_MergeSettings.JSON");
+            result.SetValue(AnalyticalSettingParameter.DefaultMergeSettingsFileName, "SAM_MergeSettings.JSON");
 
-            string path = null;
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultConstructionLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultConstructionLibrary, Core.Create.IJSAMObject<ConstructionLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultMaterialLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultMaterialLibrary, Core.Create.IJSAMObject<MaterialLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultGasMaterialLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultGasMaterialLibrary, Core.Create.IJSAMObject<MaterialLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultApertureConstructionLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultApertureConstructionLibrary, Core.Create.IJSAMObject<ApertureConstructionLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultInternalConditionLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultInternalConditionLibrary, Core.Create.IJSAMObject<InternalConditionLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultDegreeOfActivityLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultDegreeOfActivityLibrary, Core.Create.IJSAMObject<DegreeOfActivityLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultProfileLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultProfileLibrary, Core.Create.IJSAMObject<ProfileLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.InternaConditionTextMaplFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.InternalConditionTextMap, Core.Create.IJSAMObject<TextMap>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultSystemTypeLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultSystemTypeLibrary, Core.Create.IJSAMObject<SystemTypeLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultHostPartitionTypeLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultHostPartitionTypeLibrary, Core.Create.IJSAMObject<HostPartitionTypeLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultOpeningTypeLibraryFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultOpeningTypeLibrary, Core.Create.IJSAMObject<OpeningTypeLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultInternalConditionLibraryFileName_TM59);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultInternalConditionLibrary_TM59, Core.Create.IJSAMObject<InternalConditionLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultInternaConditionTextMaplFileName_TM59);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.InternalConditionTextMap_TM59, Core.Create.IJSAMObject<TextMap>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultProfileLibraryFileName_TM59);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultProfileLibrary_TM59, Core.Create.IJSAMObject<ProfileLibrary>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultNCMNameCollectionFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultNCMNameCollection, Core.Create.IJSAMObject<NCMNameCollection>(System.IO.File.ReadAllText(path)));
-
-            path = Query.DefaultPath(result, AnalyticalSettingParameter.DefaultMergeSettingsFileName);
-            if (System.IO.File.Exists(path))
-                result.SetValue(AnalyticalSettingParameter.DefaultMergeSettings, Core.Create.IJSAMObject<MergeSettings>(System.IO.File.ReadAllText(path)));
+            // Default libraries are compiled into SAM.Analytical.dll (see SAM.Analytical.csproj, EmbeddedResource),
+            // so they are always available regardless of where the DLL is deployed.
+            SetEmbeddedValue<ConstructionLibrary>(result, AnalyticalSettingParameter.DefaultConstructionLibraryFileName, AnalyticalSettingParameter.DefaultConstructionLibrary);
+            SetEmbeddedValue<MaterialLibrary>(result, AnalyticalSettingParameter.DefaultMaterialLibraryFileName, AnalyticalSettingParameter.DefaultMaterialLibrary);
+            SetEmbeddedValue<MaterialLibrary>(result, AnalyticalSettingParameter.DefaultGasMaterialLibraryFileName, AnalyticalSettingParameter.DefaultGasMaterialLibrary);
+            SetEmbeddedValue<ApertureConstructionLibrary>(result, AnalyticalSettingParameter.DefaultApertureConstructionLibraryFileName, AnalyticalSettingParameter.DefaultApertureConstructionLibrary);
+            SetEmbeddedValue<InternalConditionLibrary>(result, AnalyticalSettingParameter.DefaultInternalConditionLibraryFileName, AnalyticalSettingParameter.DefaultInternalConditionLibrary);
+            SetEmbeddedValue<DegreeOfActivityLibrary>(result, AnalyticalSettingParameter.DefaultDegreeOfActivityLibraryFileName, AnalyticalSettingParameter.DefaultDegreeOfActivityLibrary);
+            SetEmbeddedValue<ProfileLibrary>(result, AnalyticalSettingParameter.DefaultProfileLibraryFileName, AnalyticalSettingParameter.DefaultProfileLibrary);
+            SetEmbeddedValue<TextMap>(result, AnalyticalSettingParameter.InternaConditionTextMaplFileName, AnalyticalSettingParameter.InternalConditionTextMap);
+            SetEmbeddedValue<SystemTypeLibrary>(result, AnalyticalSettingParameter.DefaultSystemTypeLibraryFileName, AnalyticalSettingParameter.DefaultSystemTypeLibrary);
+            SetEmbeddedValue<HostPartitionTypeLibrary>(result, AnalyticalSettingParameter.DefaultHostPartitionTypeLibraryFileName, AnalyticalSettingParameter.DefaultHostPartitionTypeLibrary);
+            SetEmbeddedValue<OpeningTypeLibrary>(result, AnalyticalSettingParameter.DefaultOpeningTypeLibraryFileName, AnalyticalSettingParameter.DefaultOpeningTypeLibrary);
+            SetEmbeddedValue<InternalConditionLibrary>(result, AnalyticalSettingParameter.DefaultInternalConditionLibraryFileName_TM59, AnalyticalSettingParameter.DefaultInternalConditionLibrary_TM59);
+            SetEmbeddedValue<TextMap>(result, AnalyticalSettingParameter.DefaultInternaConditionTextMaplFileName_TM59, AnalyticalSettingParameter.InternalConditionTextMap_TM59);
+            SetEmbeddedValue<ProfileLibrary>(result, AnalyticalSettingParameter.DefaultProfileLibraryFileName_TM59, AnalyticalSettingParameter.DefaultProfileLibrary_TM59);
+            SetEmbeddedValue<NCMNameCollection>(result, AnalyticalSettingParameter.DefaultNCMNameCollectionFileName, AnalyticalSettingParameter.DefaultNCMNameCollection);
+            SetEmbeddedValue<MergeSettings>(result, AnalyticalSettingParameter.DefaultMergeSettingsFileName, AnalyticalSettingParameter.DefaultMergeSettings);
 
             return result;
+        }
+
+        private const string EmbeddedResourcePrefix = "SAM.Analytical.Resources.";
+
+        /// <summary>
+        /// Reads the JSON named by fileNameParameter from SAM.Analytical.dll's embedded resources and stores the object under valueParameter.
+        /// Throws if the resource is missing, so a broken build shows up instead of silently empty defaults.
+        /// </summary>
+        private static void SetEmbeddedValue<T>(Setting setting, AnalyticalSettingParameter fileNameParameter, AnalyticalSettingParameter valueParameter) where T : IJSAMObject
+        {
+            if (!setting.TryGetValue(fileNameParameter, out string fileName) || string.IsNullOrWhiteSpace(fileName))
+                return;
+
+            string json = ReadEmbeddedResource(fileName);
+            if (json == null)
+                throw new System.IO.FileNotFoundException(string.Format("Embedded resource {0}{1} not found in {2}.", EmbeddedResourcePrefix, fileName, typeof(ActiveSetting).Assembly.GetName().Name), fileName);
+
+            T value = Core.Create.IJSAMObject<T>(json);
+            if (value != null)
+                setting.SetValue(valueParameter, value);
+        }
+
+        private static string ReadEmbeddedResource(string fileName)
+        {
+            Assembly assembly = typeof(ActiveSetting).Assembly;
+
+            string resourceName = EmbeddedResourcePrefix + fileName;
+            if (System.Array.IndexOf(assembly.GetManifestResourceNames(), resourceName) == -1)
+            {
+                resourceName = System.Array.Find(assembly.GetManifestResourceNames(), x => string.Equals(x, resourceName, System.StringComparison.OrdinalIgnoreCase));
+                if (resourceName == null)
+                    return null;
+            }
+
+            using (System.IO.Stream stream = assembly.GetManifestResourceStream(resourceName))
+            {
+                if (stream == null)
+                    return null;
+
+                using (System.IO.StreamReader streamReader = new System.IO.StreamReader(stream))
+                {
+                    return streamReader.ReadToEnd();
+                }
+            }
         }
     }
 }

@@ -15,6 +15,10 @@
     <OutputPath>..\..\build\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Default libraries compiled into SAM.Analytical.dll; read by ActiveSetting.GetDefault (resource name: SAM.Analytical.Resources.<file name>) -->
+    <EmbeddedResource Include="..\..\files\resources\Analytical\*.JSON" LogicalName="SAM.Analytical.Resources.%(Filename)%(Extension)" Link="Resources\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\SAM.Architectural\SAM.Architectural.csproj" />
     <ProjectReference Include="..\SAM.Core\SAM.Core.csproj" />
     <ProjectReference Include="..\SAM.Geometry\SAM.Geometry.csproj" />

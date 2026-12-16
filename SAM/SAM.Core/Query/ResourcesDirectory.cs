@@ -4,25 +4,24 @@ namespace  SAM.Core
 {
     public static partial class Query
     {
+        /// <summary>
+        /// Resources directory next to SAM.Core.dll: &lt;assembly folder&gt;\resources.
+        /// Resources ship with the NuGet package (contentFiles) and are not looked up in the user profile.
+        /// </summary>
         public static string ResourcesDirectory(this Setting setting)
         {
             if (setting == null)
                 return null;
 
             string resourcesDirectoryName = setting?.GetValue<string>(CoreSettingParameter.ResourcesDirectoryName);
+            if (string.IsNullOrWhiteSpace(resourcesDirectoryName))
+                return null;
 
-            string result = System.IO.Path.Combine(UserSAMDirectory(), resourcesDirectoryName);
-            if(!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(ExecutingAssemblyDirectory()), resourcesDirectoryName);
-            }
+            string assemblyDirectory = ExecutingAssemblyDirectory();
+            if (string.IsNullOrWhiteSpace(assemblyDirectory))
+                return null;
 
-            if (!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(ExecutingAssemblyDirectory(), resourcesDirectoryName);
-            }
-
-            return result;
+            return System.IO.Path.Combine(assemblyDirectory, resourcesDirectoryName);
         }
 
         public static string ResourcesDirectory()
@@ -30,9 +29,14 @@ namespace  SAM.Core
             return ResourcesDirectory(ActiveSetting.Setting);
         }
 
+        /// <summary>
+        /// Resources directory for a SAM assembly, next to that assembly:
+        /// &lt;assembly folder&gt;\resources\&lt;name without "SAM."&gt;, e.g. ...\resources\Analytical.
+        /// Resources ship with the NuGet package (contentFiles) and are not looked up in the user profile.
+        /// </summary>
         public static string ResourcesDirectory(this Setting setting, Assembly assembly)
         {
-            if (setting == null)
+            if (setting == null || assembly == null)
                 return null;
 
             string resourcesDirectoryName = setting?.GetValue<string>(CoreSettingParameter.ResourcesDirectoryName);
@@ -43,20 +47,16 @@ namespace  SAM.Core
             if (name.StartsWith("SAM."))
                 name = name.Substring(4);
 
-            name = name.Replace(".", @"\");
+            name = name.Replace('.', System.IO.Path.DirectorySeparatorChar);
 
-            string result = System.IO.Path.Combine(UserSAMDirectory(), resourcesDirectoryName, name);
-            if(!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(ExecutingAssemblyDirectory()), resourcesDirectoryName, name);
-            }
+            string assemblyDirectory = AssemblyDirectory(assembly);
+            if (string.IsNullOrWhiteSpace(assemblyDirectory))
+                assemblyDirectory = ExecutingAssemblyDirectory();
 
-            if (!System.IO.Directory.Exists(result))
-            {
-                result = System.IO.Path.Combine(ExecutingAssemblyDirectory(), resourcesDirectoryName, name);
-            }
+            if (string.IsNullOrWhiteSpace(assemblyDirectory))
+                return null;
 
-            return result;
+            return System.IO.Path.Combine(assemblyDirectory, resourcesDirectoryName, name);
         }
 
         public static string ResourcesDirectory(Assembly assembly)
