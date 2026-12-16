@@ -3,11 +3,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace  SAM.Geometry.Spatial
+namespace SAM.Geometry.Spatial
 {
     public static partial class Query
     {
-        public static List<Face3D> Split(this Face3D face3D, Shell shell, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance)
+        public static List<Face3D> Split(this Face3D face3D, Shell shell, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance, bool enableSnapping = true)
         {
             if(face3D == null || shell == null)
             {
@@ -39,10 +39,10 @@ namespace  SAM.Geometry.Spatial
 
             face3Ds.RemoveAll(x => !boundingBox3D_Face3D.InRange(x.GetBoundingBox(), tolerance_Distance));
 
-            return face3D.Split(face3Ds, tolerance_Snap, tolerance_Angle, tolerance_Distance);
+            return face3D.Split(face3Ds, tolerance_Snap, tolerance_Angle, tolerance_Distance,enableSnapping);
         }
     
-        public static List<Face3D> Split(this Face3D face3D, IEnumerable<Shell> shells, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance)
+        public static List<Face3D> Split(this Face3D face3D, IEnumerable<Shell> shells, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance, bool enableSnapping = true)
         {
             if(face3D == null)
             {
@@ -62,7 +62,7 @@ namespace  SAM.Geometry.Spatial
 
                 foreach (Face3D face3D_Temp in result)
                 {
-                    List<Face3D> face3Ds_Temp = Split(face3D_Temp, shell, tolerance_Snap, tolerance_Angle, tolerance_Distance);
+                    List<Face3D> face3Ds_Temp = Split(face3D_Temp, shell, tolerance_Snap, tolerance_Angle, tolerance_Distance,enableSnapping);
                     if(face3Ds_Temp != null && face3Ds_Temp.Count != 0)
                     {
                         face3Ds_Shell.AddRange(face3Ds_Temp);
@@ -79,7 +79,7 @@ namespace  SAM.Geometry.Spatial
             return result;
         }
 
-        public static List<Shell> Split(this Shell shell, IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance)
+        public static List<Shell> Split(this Shell shell, IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance, bool enableSnapping = true)
         {
             if(shell == null || face3Ds == null)
             {
@@ -98,10 +98,10 @@ namespace  SAM.Geometry.Spatial
             }
 
 
-            return shellSplitter.Split();
+            return shellSplitter.Split(enableSnapping: enableSnapping);
         }
 
-        public static List<Shell> Split(this IEnumerable<Shell> shells, IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance)
+        public static List<Shell> Split(this IEnumerable<Shell> shells, IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance, bool enableSnapping = true)
         {
             if (shells == null || face3Ds == null)
             {
@@ -123,10 +123,10 @@ namespace  SAM.Geometry.Spatial
                 shellSplitter.Add(face3D);
             }
 
-            return shellSplitter.Split();
+            return shellSplitter.Split(enableSnapping: enableSnapping);
         }
 
-        public static List<Face3D> Split(this IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance)
+        public static List<Face3D> Split(this IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance, bool enableSnapping = true)
         {
             if(face3Ds == null)
             {
@@ -140,7 +140,7 @@ namespace  SAM.Geometry.Spatial
                 List<Face3D> face3Ds_Temp = new List<Face3D>(face3Ds);
                 face3Ds_Temp.Remove(face3D);
 
-                List<Face3D> face3Ds_Split = Split(face3D, face3Ds_Temp, tolerance_Snap, tolerance_Angle, tolerance_Distance);
+                List<Face3D> face3Ds_Split = Split(face3D, face3Ds_Temp, tolerance_Snap, tolerance_Angle, tolerance_Distance, enableSnapping);
                 if(face3Ds_Split == null || face3Ds_Split.Count == 0)
                 {
                     result.Add(face3D);
@@ -154,7 +154,7 @@ namespace  SAM.Geometry.Spatial
             return result;
         }
 
-        public static List<Face3D> Split(this Face3D face3D, IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance)
+        public static List<Face3D> Split(this Face3D face3D, IEnumerable<Face3D> face3Ds, double tolerance_Snap = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance = Core.Tolerance.Distance, bool enableSnapping = true)
         {
             List<ISegmentable2D> segmentable2Ds = new List<ISegmentable2D>();
             foreach (Face3D face3D_Temp in face3Ds)
@@ -215,7 +215,7 @@ namespace  SAM.Geometry.Spatial
 
             Face2D face2D = plane.Convert(face3D);
 
-            List<Face2D> face2Ds = Planar.Query.Split(face2D, segmentable2Ds, tolerance_Snap, tolerance_Distance);
+            List<Face2D> face2Ds = Planar.Query.Split(face2D, segmentable2Ds, tolerance_Snap, tolerance_Distance,enableSnapping );
             face2Ds?.RemoveAll(x => x == null || !x.IsValid() || x.GetArea() < tolerance_Snap);
             if(face2Ds != null && face2Ds.Count > 0)
             {

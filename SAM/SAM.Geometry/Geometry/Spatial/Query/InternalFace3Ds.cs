@@ -1,18 +1,18 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace  SAM.Geometry.Spatial
+namespace SAM.Geometry.Spatial
 {
     public static partial class Query
     {
-        public static List<Face3D> InternalFace3Ds(this Face3D face3D, Shell shell, double silverSpacing = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance= Core.Tolerance.Distance)
+        public static List<Face3D> InternalFace3Ds(this Face3D face3D, Shell shell, double silverSpacing = Core.Tolerance.MacroDistance, double tolerance_Angle = Core.Tolerance.Angle, double tolerance_Distance= Core.Tolerance.Distance, bool enableSnapping = true)
         {
             if(face3D == null || shell == null)
             {
                 return null;
             }
 
-            List<Face3D> face3Ds_Temp = face3D.Split(shell, tolerance_Angle, tolerance_Distance);
+            List<Face3D> face3Ds_Temp = face3D.Split(shell, tolerance_Angle, tolerance_Distance,enableSnapping: enableSnapping);
             if(face3Ds_Temp == null)
             {
                 face3Ds_Temp = new List<Face3D>();

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace  SAM.Geometry.Spatial
+namespace SAM.Geometry.Spatial
 {
     public class ShellSplitter
     {
@@ -249,7 +249,7 @@ namespace  SAM.Geometry.Spatial
             return true;
         }
 
-        public List<Shell> Split()
+        public List<Shell> Split(bool enableSnapping = true)
         {
             if(shells == null || face3Ds == null)
             {
@@ -284,17 +284,20 @@ namespace  SAM.Geometry.Spatial
 
             face3Ds_Temp.Reverse();
 
-            for(int i=0; i < face3Ds_Temp.Count; i++)
+            if (enableSnapping)
             {
-                Face3D face3D = face3Ds_Temp[i];
+                for (int i = 0; i < face3Ds_Temp.Count; i++)
+                {
+                    Face3D face3D = face3Ds_Temp[i];
 
-                List<Face3D> face3Ds_Snapping = new List<Face3D>(face3Ds_Temp);
-                face3Ds_Snapping.Remove(face3D);
+                    List<Face3D> face3Ds_Snapping = new List<Face3D>(face3Ds_Temp);
+                    face3Ds_Snapping.Remove(face3D);
 
-                face3Ds_Snapping.Reverse();
+                    face3Ds_Snapping.Reverse();
 
-                Face3D face3D_New = face3D.Snap(face3Ds_Snapping, Tolerance_Snap, Tolerance_Distance);
-                face3Ds_Temp[i] = face3D_New == null ? face3D : face3D_New;
+                    Face3D face3D_New = face3D.Snap(face3Ds_Snapping, Tolerance_Snap, Tolerance_Distance);
+                    face3Ds_Temp[i] = face3D_New == null ? face3D : face3D_New;
+                }
             }
 
             face3Ds_Temp.SplitEdges(Tolerance_Snap);
@@ -307,7 +310,7 @@ namespace  SAM.Geometry.Spatial
             {
                 Shell shell = shells[i];
 
-                shells_Result[i] = Split(shell, face3DDatas);
+                shells_Result[i] = Split(shell, face3DDatas,enableSnapping);
             });
 
             List<Shell> result = new List<Shell>();
@@ -324,7 +327,7 @@ namespace  SAM.Geometry.Spatial
             return result;
         }
 
-        private List<Shell> Split(Shell shell, IEnumerable<Face3DData> face3DDatas)
+        private List<Shell> Split(Shell shell, IEnumerable<Face3DData> face3DDatas, bool enableSnapping = true)
         {
             if(shell == null || face3DDatas == null)
             {
@@ -355,19 +358,22 @@ namespace  SAM.Geometry.Spatial
                 return new List<Shell>() { new Shell(shell_Temp) };
             }
 
-            for(int i=0; i < face3Ds.Count; i++)
+            if (enableSnapping)
             {
-                Face3D face3D = face3Ds[i].Snap(new Shell[] { shell }, Tolerance_Snap * snapFactor, Tolerance_Distance);
-                if(face3D != null)
+                for (int i = 0; i < face3Ds.Count; i++)
                 {
-                    face3Ds[i] = face3D;
+                    Face3D face3D = face3Ds[i].Snap(new Shell[] { shell }, Tolerance_Snap * snapFactor, Tolerance_Distance);
+                    if (face3D != null)
+                    {
+                        face3Ds[i] = face3D;
+                    }
                 }
             }
 
             List<Face3D> face3Ds_Shell_After = new List<Face3D>();
             foreach (Face3D face3D_Shell in face3Ds_Shell_Before)
             {
-                List<Face3D> face3Ds_Temp = face3D_Shell.Split(face3Ds, Tolerance_Snap, Tolerance_Angle, Tolerance_Snap);
+                List<Face3D> face3Ds_Temp = face3D_Shell.Split(face3Ds, Tolerance_Snap, Tolerance_Angle, Tolerance_Snap,enableSnapping );
                 if (face3Ds_Temp == null || face3Ds_Temp.Count == 0)
                 {
                     face3Ds_Shell_After.Add(face3D_Shell);
@@ -380,13 +386,16 @@ namespace  SAM.Geometry.Spatial
             }
 
             Shell shell_After = new Shell(face3Ds_Shell_After);
-            shell_After = shell_After.Snap(shell, Tolerance_Snap * snapFactor, Tolerance_Distance);
-            for (int i = 0; i < face3Ds.Count; i++)
+            if (enableSnapping)
             {
-                Face3D face3D = face3Ds[i].Snap(new Shell[] { shell_After }, Tolerance_Snap * snapFactor, Tolerance_Distance);
-                if (face3D != null)
+                shell_After = shell_After.Snap(shell, Tolerance_Snap * snapFactor, Tolerance_Distance);
+                for (int i = 0; i < face3Ds.Count; i++)
                 {
-                    face3Ds[i] = face3D;
+                    Face3D face3D = face3Ds[i].Snap(new Shell[] { shell_After }, Tolerance_Snap * snapFactor, Tolerance_Distance);
+                    if (face3D != null)
+                    {
+                        face3Ds[i] = face3D;
+                    }
                 }
             }
 
@@ -398,7 +407,7 @@ namespace  SAM.Geometry.Spatial
             List<Face3D> face3Ds_After = new List<Face3D>();
             foreach (Face3D face3D in face3Ds)
             {
-                List<Face3D> face3Ds_Temp = face3D.Split(face3Ds_Shell_Before, Tolerance_Snap, Tolerance_Angle, Tolerance_Distance);
+                List<Face3D> face3Ds_Temp = face3D.Split(face3Ds_Shell_Before, Tolerance_Snap, Tolerance_Angle, Tolerance_Distance, enableSnapping );
                 if (face3Ds_Temp == null || face3Ds_Temp.Count == 0)
                 {
                     face3Ds_After.Add(face3D);
@@ -446,26 +455,29 @@ namespace  SAM.Geometry.Spatial
                     face3Ds_Temp.AddRange(face3Ds_After);
                 }
 
-                for (int i = 0; i < face3Ds_Temp.Count; i++)
+                if (enableSnapping)
                 {
-                    Face3D face3D = null;
-
-                    face3D = face3Ds_Temp[i].Snap(new Shell[] { shell_After }, Tolerance_Snap * snapFactor, Tolerance_Distance);
-                    if (face3D != null)
+                    for (int i = 0; i < face3Ds_Temp.Count; i++)
                     {
-                        face3Ds_Temp[i] = face3D;
-                    }
+                        Face3D face3D = null;
 
-                    List<Face3D> face3Ds_Snapping = new List<Face3D>(face3Ds_Temp);
-                    face3Ds_Snapping.RemoveAt(i);
-                    face3D = face3Ds_Temp[i].Snap(face3Ds_Snapping, Tolerance_Snap, Tolerance_Distance);
-                    if (face3D != null)
-                    {
-                        face3Ds_Temp[i] = face3D;
+                        face3D = face3Ds_Temp[i].Snap(new Shell[] { shell_After }, Tolerance_Snap * snapFactor, Tolerance_Distance);
+                        if (face3D != null)
+                        {
+                            face3Ds_Temp[i] = face3D;
+                        }
+
+                        List<Face3D> face3Ds_Snapping = new List<Face3D>(face3Ds_Temp);
+                        face3Ds_Snapping.RemoveAt(i);
+                        face3D = face3Ds_Temp[i].Snap(face3Ds_Snapping, Tolerance_Snap, Tolerance_Distance);
+                        if (face3D != null)
+                        {
+                            face3Ds_Temp[i] = face3D;
+                        }
                     }
                 }
 
-                face3Ds_Temp = face3Ds_Temp.Split(Tolerance_Snap, Tolerance_Angle, Tolerance_Distance);
+                face3Ds_Temp = face3Ds_Temp.Split(Tolerance_Snap, Tolerance_Angle, Tolerance_Distance,enableSnapping);
                 face3Ds_Temp.SplitEdges(Tolerance_Snap);
 
                 Shell shell_New = new Shell(face3Ds_Temp);
@@ -525,7 +537,7 @@ namespace  SAM.Geometry.Spatial
                     continue;
                 }
 
-                List<Shell> shells_Split = Split(shell_Difference, face3DDatas);
+                List<Shell> shells_Split = Split(shell_Difference, face3DDatas, enableSnapping);
                 if(shells_Split == null || shells_Split.Count == 0)
                 {
                     continue;

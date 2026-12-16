@@ -8,11 +8,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace  SAM.Analytical
+namespace SAM.Analytical
 {
     public static partial class Create
     {
-        public static AdjacencyCluster AdjacencyCluster(this IEnumerable<Shell> shells, IEnumerable<Space> spaces, double elevation_Ground = 0, double silverSpacing = Tolerance.MacroDistance, double tolerance_Angle = Tolerance.Angle, double tolerance_Distance = Tolerance.Distance)
+        public static AdjacencyCluster AdjacencyCluster(this IEnumerable<Shell> shells, IEnumerable<Space> spaces, double elevation_Ground = 0, double silverSpacing = Tolerance.MacroDistance, double tolerance_Angle = Tolerance.Angle, double tolerance_Distance = Tolerance.Distance,bool enableSnapping = true)
         {
             if(shells == null)
             {
@@ -21,7 +21,7 @@ namespace  SAM.Analytical
 
             List<Shell> shells_Temp = new List<Shell>(shells);
 
-            shells_Temp.SplitFace3Ds(tolerance_Angle, tolerance_Distance);
+            shells_Temp.SplitFace3Ds(tolerance_Angle, tolerance_Distance,enableSnapping: enableSnapping);
             shells_Temp.RemoveAll(x => x == null);
 
             AdjacencyCluster result = new AdjacencyCluster();
